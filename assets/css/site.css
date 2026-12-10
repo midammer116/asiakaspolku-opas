@@ -1,0 +1,29 @@
+:root{--bg:#ffffff;--ink:#111418;--muted:#5b6470;--line:#e3e7ee;--accent:#1f5fd0;--rail:#f7f8fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 system-ui,-apple-system,'Segoe UI',sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.docshell{display:grid;grid-template-columns:264px minmax(0,1fr);gap:0;max-width:1120px;margin:0 auto;min-height:100vh}
+.rail{background:var(--rail);border-right:1px solid var(--line);padding:30px 18px;font-size:13.5px}
+.rail-title{font-weight:650;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.rail a{display:block;padding:6px 10px;border-radius:5px;color:#2c3540;line-height:1.4}
+.rail a.on{background:#e5edfb;color:#123f92;font-weight:600}
+.rail p{color:var(--muted);line-height:1.6}
+.page{padding:44px 48px 72px;max-width:760px}
+.crumb{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.page h1{font-size:32px;line-height:1.2;letter-spacing:-.02em;margin:0 0 12px;font-weight:680}
+.lede{font-size:17px;color:#3b4553;margin:0 0 32px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.page h2{font-size:20px;margin:2em 0 .5em;font-weight:660;scroll-margin-top:20px}
+.page p{margin:0 0 1.05em}
+.page ul,.page ol{padding-left:20px;margin:0 0 1.2em}
+.page li{margin:.3em 0}
+.page table{border-collapse:collapse;width:100%;margin:1.4em 0;font-size:14px}
+.page th,.page td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.page th{background:var(--rail);font-weight:600}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:52px;padding-top:22px;border-top:1px solid var(--line);font-size:14px}
+.toc{list-style:none;padding:0;counter-reset:i}
+.toc li{counter-increment:i;display:grid;grid-template-columns:34px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.toc li::before{content:counter(i,decimal-leading-zero);color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;padding-top:3px}
+.toc span{display:block;grid-column:2;font-size:13px;color:var(--muted)}
+.docshell--home .page{padding-top:64px}
+@media(max-width:820px){.docshell{grid-template-columns:1fr}.rail{border-right:none;border-bottom:1px solid var(--line)}.page{padding:28px 20px 56px}}
